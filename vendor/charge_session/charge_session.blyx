@@ -1,0 +1,61 @@
+// Schedule a battery charging session to a target percentage with pause, resume and completion.
+use std::cli;
+
+pub fn charge_session_start() -> vector { [0, 0, 0] }
+
+pub fn charge_session_step(snapshot: vector, event: str, value: f64) -> vector {
+    if len(snapshot) != 3 { return []; }
+    let phase = at(snapshot, 0);
+    let saved = at(snapshot, 1);
+    let previous = at(snapshot, 2);
+    if !(phase >= 0.0 && phase < 4.0 && phase % 1.0 == 0.0 && previous >= 0.0 && previous < 4.0 && previous % 1.0 == 0.0 && saved >= 0.0 && saved <= 9007199254740991.0 && saved % 1.0 == 0.0) { return []; }
+    if !(value >= 0.0 && value <= 1000000000.0 && value % 1.0 == 0.0) { return [phase, saved, 0]; }
+    // idle
+    if phase == 0.0 {
+        if event == "target" && value>0.0 && value<=100.0 {
+            return [1, value, 1]; // enable_charger
+        }
+    }
+    // charging
+    if phase == 1.0 {
+        if event == "level" && value<saved {
+            return [1, saved, 2]; // continue_charge
+        }
+        if event == "level" && value>=saved && value<=100.0 {
+            return [2, saved, 3]; // disable_charger
+        }
+        if event == "pause" {
+            return [3, saved, 3]; // disable_charger
+        }
+    }
+    // paused
+    if phase == 3.0 {
+        if event == "resume" {
+            return [1, saved, 1]; // enable_charger
+        }
+    }
+    [phase, saved, 0]
+}
+
+pub fn charge_session_command(snapshot: vector) -> str {
+    if len(snapshot) != 3 { return "invalid"; }
+    let action = at(snapshot, 2);
+    if action == 0.0 { return "reject"; }
+    if action == 1.0 { return "enable_charger"; }
+    if action == 2.0 { return "continue_charge"; }
+    if action == 3.0 { return "disable_charger"; }
+    "invalid"
+}
+
+// Stop at the first rejected event. No host effects run during replay.
+pub fn charge_session_replay(events: arglist, values: vector) -> vector {
+    if args_len(events) != len(values) { return []; }
+    let mut state = charge_session_start();
+    let mut i = 0;
+    while i < len(values) {
+        state = charge_session_step(state, args_at(events, i), at(values, i));
+        if at(state, 2) == 0.0 { return []; }
+        i += 1;
+    }
+    state
+}

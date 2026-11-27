@@ -1,0 +1,5 @@
+enable_charger
+continue_charge
+disable_charger
+enable_charger
+disable_charger

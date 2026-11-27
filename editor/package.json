@@ -1,0 +1,28 @@
+{
+  "name": "blyx-charge-session",
+  "displayName": "Charge Session for Blyx",
+  "publisher": "RahulChaube",
+  "version": "0.1.1",
+  "description": "Schedule a battery charging session to a target percentage with pause, resume and completion.",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Snippets"
+  ],
+  "icon": "icon.png",
+  "homepage": "https://nest.blyx-lang.space/packages/charge_session.html",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rahulchaube1/blyx-charge-session.git"
+  },
+  "contributes": {
+    "snippets": [
+      {
+        "language": "blyx",
+        "path": "./snippets.json"
+      }
+    ]
+  }
+}

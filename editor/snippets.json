@@ -1,0 +1,27 @@
+{
+  "charge_session_start": {
+    "prefix": "charge_session_start",
+    "body": "charge_session_start()",
+    "description": "Charge Session \u00b7 Schedule a battery charging session to a target percentage with pause, resume and completion."
+  },
+  "charge_session_step": {
+    "prefix": "charge_session_step",
+    "body": "charge_session_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Charge Session \u00b7 Schedule a battery charging session to a target percentage with pause, resume and completion."
+  },
+  "charge_session_command": {
+    "prefix": "charge_session_command",
+    "body": "charge_session_command(${1:snapshot})",
+    "description": "Charge Session \u00b7 Schedule a battery charging session to a target percentage with pause, resume and completion."
+  },
+  "charge_session_replay": {
+    "prefix": "charge_session_replay",
+    "body": "charge_session_replay(${1:events}, ${2:values})",
+    "description": "Charge Session \u00b7 Schedule a battery charging session to a target percentage with pause, resume and completion."
+  },
+  "Import charge_session": {
+    "prefix": "use_charge_session",
+    "body": "use vendor::charge_session::charge_session;",
+    "description": "Import the installed Charge Session module"
+  }
+}

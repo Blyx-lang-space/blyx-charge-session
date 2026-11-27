@@ -1,0 +1,36 @@
+use std::cli;
+use vendor::charge_session::charge_session;
+
+fn main() {
+    let mut state = charge_session_start();
+    state = charge_session_step(state, "target", 80.0);
+    println!(charge_session_command(state));
+    state = charge_session_step(state, "level", 70.0);
+    println!(charge_session_command(state));
+    state = charge_session_step(state, "pause", 0.0);
+    println!(charge_session_command(state));
+    state = charge_session_step(state, "resume", 0.0);
+    println!(charge_session_command(state));
+    state = charge_session_step(state, "level", 80.0);
+    println!(charge_session_command(state));
+    println!(len(charge_session_step([], "bad", 0.0)));
+    println!(charge_session_command(charge_session_step(charge_session_start(), "unrecognized", 0.0)));
+    println!(len(charge_session_replay(args_new(), [1])));
+    let mut events = args_new();
+    events = args_push(events, "target");
+    events = args_push(events, "level");
+    events = args_push(events, "pause");
+    events = args_push(events, "resume");
+    events = args_push(events, "level");
+    println!(charge_session_command(charge_session_replay(events, [80, 70, 0, 0, 80])));
+    let branch_0 = charge_session_step([0, 0, 0], "target", 1.0);
+    println!(at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && charge_session_command(branch_0) == "enable_charger");
+    let branch_1 = charge_session_step([1, 1, 0], "level", 0.0);
+    println!(at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && charge_session_command(branch_1) == "continue_charge");
+    let branch_2 = charge_session_step([1, 0, 0], "level", 0.0);
+    println!(at(branch_2, 0) == 2.0 && at(branch_2, 1) == 0.0 && charge_session_command(branch_2) == "disable_charger");
+    let branch_3 = charge_session_step([1, 0, 0], "pause", 0.0);
+    println!(at(branch_3, 0) == 3.0 && at(branch_3, 1) == 0.0 && charge_session_command(branch_3) == "disable_charger");
+    let branch_4 = charge_session_step([3, 0, 0], "resume", 0.0);
+    println!(at(branch_4, 0) == 1.0 && at(branch_4, 1) == 0.0 && charge_session_command(branch_4) == "enable_charger");
+}
