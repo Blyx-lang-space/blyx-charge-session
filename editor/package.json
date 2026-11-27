@@ -2,7 +2,7 @@
   "name": "blyx-charge-session",
   "displayName": "Charge Session for Blyx",
   "publisher": "RahulChaube",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Schedule a battery charging session to a target percentage with pause, resume and completion.",
   "license": "MIT",
   "engines": {

@@ -2,7 +2,9 @@
 
 Schedule a battery charging session to a target percentage with pause, resume and completion.
 
-Logistics, utilities and production · framework · 0.1.1
+Logistics, utilities and production · framework · 0.1.2
+
+Framework bird: Royal flycatcher.
 
 ## Drive the workflow
 
@@ -31,10 +33,10 @@ blyxc native-run main.blyx -- target 80 level 70 pause 0 resume 0 level 80
 ## Try the published project
 
 ```sh
-nest demo charge_session@0.1.1
+nest demo charge_session@0.1.2
 blyxc native-run charge_session-demo/main.blyx
 ```
 
-Install with `nest add charge_session@0.1.1` and import `vendor::charge_session::charge_session`.
+Install with `nest add charge_session@0.1.2` and import `vendor::charge_session::charge_session`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)
