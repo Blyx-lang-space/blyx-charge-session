@@ -8,6 +8,9 @@ Logistics, utilities and production · framework · 0.1.2
 
 Framework bird: Royal flycatcher.
 
+<!-- blyx-repository-traffic -->
+[![GitHub views, clones, stars and forks for blyx-charge-session](https://raw.githubusercontent.com/Rahulchaube1/blyxxxx/refs/heads/codex/github-traffic/cards/blyx-charge-session.svg)](https://github.com/Rahulchaube1/blyxxxx/blob/codex/github-traffic/README.md#blyx-charge-session)
+
 ## Drive the workflow
 
 Start with `charge_session_start()`. For each event call `charge_session_step(snapshot, event, value)`, persist the returned snapshot, and dispatch `charge_session_command(snapshot)` to your application’s adapter. The host owns I/O, event ordering, duplicate detection and durable command delivery. A matching event produces one command. Rejected events retain the phase and saved quantity. An invalid snapshot yields an empty vector.
