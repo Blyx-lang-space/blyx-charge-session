@@ -1,0 +1,57 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use std::cli;
+use charge_session;
+
+pub fn charge_session_verify_install() -> i64 {
+    let mut state = charge_session_start();
+    state = charge_session_step(state, "target", 80.0);
+    if (charge_session_command(state)) != "enable_charger" { return 1; }
+    state = charge_session_step(state, "level", 70.0);
+    if (charge_session_command(state)) != "continue_charge" { return 2; }
+    state = charge_session_step(state, "pause", 0.0);
+    if (charge_session_command(state)) != "disable_charger" { return 3; }
+    state = charge_session_step(state, "resume", 0.0);
+    if (charge_session_command(state)) != "enable_charger" { return 4; }
+    state = charge_session_step(state, "level", 80.0);
+    if (charge_session_command(state)) != "disable_charger" { return 5; }
+    if (len(charge_session_step([], "bad", 0.0))) != 0 { return 6; }
+    if (charge_session_command(charge_session_step(charge_session_start(), "unrecognized", 0.0))) != "reject" { return 7; }
+    if (len(charge_session_replay(args_new(), [1]))) != 0 { return 8; }
+    let mut events = args_new();
+    events = args_push(events, "target");
+    events = args_push(events, "level");
+    events = args_push(events, "pause");
+    events = args_push(events, "resume");
+    events = args_push(events, "level");
+    if (charge_session_command(charge_session_replay(events, [80, 70, 0, 0, 80]))) != "disable_charger" { return 9; }
+    let branch_0 = charge_session_step([0, 0, 0], "target", 1.0);
+    if (at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && charge_session_command(branch_0) == "enable_charger") != true { return 10; }
+    let branch_1 = charge_session_step([1, 1, 0], "level", 0.0);
+    if (at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && charge_session_command(branch_1) == "continue_charge") != true { return 11; }
+    let branch_2 = charge_session_step([1, 0, 0], "level", 0.0);
+    if (at(branch_2, 0) == 2.0 && at(branch_2, 1) == 0.0 && charge_session_command(branch_2) == "disable_charger") != true { return 12; }
+    let branch_3 = charge_session_step([1, 0, 0], "pause", 0.0);
+    if (at(branch_3, 0) == 3.0 && at(branch_3, 1) == 0.0 && charge_session_command(branch_3) == "disable_charger") != true { return 13; }
+    let branch_4 = charge_session_step([3, 0, 0], "resume", 0.0);
+    if (at(branch_4, 0) == 1.0 && at(branch_4, 1) == 0.0 && charge_session_command(branch_4) == "enable_charger") != true { return 14; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn charge_session_check_name(code: i64) -> str {
+    if code == 1 { return "target 80.0: enable_charger"; }
+    if code == 2 { return "level 70.0: continue_charge"; }
+    if code == 3 { return "pause 0.0: disable_charger"; }
+    if code == 4 { return "resume 0.0: enable_charger"; }
+    if code == 5 { return "level 80.0: disable_charger"; }
+    if code == 6 { return "len(charge_session_step([], \"bad\", 0.0))"; }
+    if code == 7 { return "charge_session_command(charge_session_step(charge_session_start(), \"unrecognized\", 0.0))"; }
+    if code == 8 { return "len(charge_session_replay(args_new(), [1]))"; }
+    if code == 9 { return "charge_session_command(charge_session_replay(events, [80, 70, 0, 0, 80]))"; }
+    if code == 10 { return "at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && charge_session_command(branch_0) == \"enable_charger\""; }
+    if code == 11 { return "at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && charge_session_command(branch_1) == \"continue_charge\""; }
+    if code == 12 { return "at(branch_2, 0) == 2.0 && at(branch_2, 1) == 0.0 && charge_session_command(branch_2) == \"disable_charger\""; }
+    if code == 13 { return "at(branch_3, 0) == 3.0 && at(branch_3, 1) == 0.0 && charge_session_command(branch_3) == \"disable_charger\""; }
+    if code == 14 { return "at(branch_4, 0) == 1.0 && at(branch_4, 1) == 0.0 && charge_session_command(branch_4) == \"enable_charger\""; }
+    ""
+}
