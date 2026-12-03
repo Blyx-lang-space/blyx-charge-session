@@ -1,0 +1,23 @@
+use std::cli;
+use charge_session;
+use batch;
+
+fn main() {
+    let first = charge_session_replay_chunk(charge_session_start(), args_push(args_push(args_new(), "target"), "unrecognized"), [80.0, 0]);
+    let checkpoint = charge_session_resume(first);
+    let tail = charge_session_replay_chunk(checkpoint, args_push(args_push(args_push(args_push(args_new(), "level"), "pause"), "resume"), "level"), [70.0, 0.0, 0.0, 80.0]);
+    if at(first, 0) != 1.0 || at(first, 1) != 1.0 || charge_session_command(checkpoint) != "enable_charger" { process_exit(1); }
+    if at(tail, 0) != 0.0 || at(tail, 1) != 4.0 { process_exit(2); }
+    let expected = charge_session_replay(args_push(args_push(args_push(args_push(args_push(args_new(), "target"), "level"), "pause"), "resume"), "level"), [80.0, 70.0, 0.0, 0.0, 80.0]);
+    let recovered = charge_session_resume(tail);
+    if len(recovered) != 3 || charge_session_command(recovered) != "disable_charger" { process_exit(3); }
+    let mut i = 0;
+    while i < 3 { if at(expected, i) != at(recovered, i) { process_exit(4); } i += 1; }
+    let empty = charge_session_replay_chunk(checkpoint, args_new(), []);
+    if at(empty, 0) != 0.0 || at(empty, 1) != 0.0 || charge_session_command(charge_session_resume(empty)) != "enable_charger" { process_exit(5); }
+    if at(charge_session_replay_chunk(checkpoint, args_new(), [1]), 0) != 2.0 { process_exit(6); }
+    if at(charge_session_replay_chunk([], args_new(), []), 0) != 3.0 { process_exit(7); }
+    if len(charge_session_resume([0, 0, -1, 0, 0])) != 0 || len(charge_session_resume([7, 0, 0, 0, 0])) != 0 { process_exit(8); }
+    let refused = charge_session_replay_chunk(charge_session_start(), args_push(args_new(), "unrecognized"), [0]);
+    if at(refused, 0) != 1.0 || at(refused, 1) != 0.0 { process_exit(9); }
+}
