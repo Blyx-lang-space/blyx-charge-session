@@ -1,0 +1,16 @@
+use std::cli;
+use window;
+use charge_session;
+
+fn main() {
+    let initial = charge_session_cursor();
+    let first = charge_session_replay_window(initial, 0, args_push(args_new(), "target"), [80.0]);
+    let remaining = args_push(args_push(args_push(args_push(args_push(args_new(), "target"), "level"), "pause"), "resume"), "level");
+    let values = [80.0, 70.0, 0.0, 0.0, 80.0];
+    let finished = charge_session_replay_window(first, 0, remaining, values);
+    let repeated = charge_session_replay_window(finished, 0, remaining, values);
+    println!(at(first, 1));
+    println!(at(finished, 1));
+    println!(at(repeated, 1));
+    println!(charge_session_command([at(repeated, 2), at(repeated, 3), at(repeated, 4)]));
+}
